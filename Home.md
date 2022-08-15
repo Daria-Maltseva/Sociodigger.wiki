@@ -1,2 +1,2 @@
-Welcome to the Sociodigger wiki!
+Welcome to the Sociodigger wiki!   
 [[Urban Health|UrbanHealth]]   
