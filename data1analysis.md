@@ -370,12 +370,10 @@ Total number of lines                112642              0
 Number of loops                           0              0
 Number of multiple lines                  0              0
 ----------------------------------------------------------
-
 2-Mode Network: Rows=149742, Cols=8254
 ```
 ### Indegree 
 ```
-
       Rank    Vertex                       Value   Id
 --------------------------------------------------------
          1    149753                   3806.0000   health
@@ -437,7 +435,8 @@ KK = (WK)T x WK
 ```
 Two-mode networks - Transpose two-mode 
 Choose: Transposed, Original networks
-Multiply networks     
+Multiply networks    
+``` 
 'KK.net'
 ```
 43. Multiplying N42 * N40 [1-Mode] (8254)
