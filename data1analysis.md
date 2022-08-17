@@ -323,10 +323,157 @@ Got titles
 ```
 'CiteMainIsland.net'    
 'CiteIslands2-20.net' and 'CiteIslands2-20.clu'     
-Got titles   
-2 - Streatfield PK
-3 - Asthma 
-4 - Domestic violence 
-5 - Drug users and HIV 
-6 - Risks for MSM 
-7 - Homiside, guns 
+Got titles     
+2 - Streatfield PK   
+3 - Asthma    
+4 - Domestic violence    
+5 - ?
+6 - Drug users and HIV     
+7 - Risks for MSM     
+8 - Homiside, guns    
+9 - Problem Gambling, Poverty, Homelessness
+10 - Cancer, mammography screening
+11 - Hepatitis B, HIV, prevention 
+12 - Older adults
+13 - Injection Drug Users
+14 - Sterile Syringes Sales
+15 - Eviction, drugs 
+16 - Uterine Leiomyomata
+17 - Minority, MSM
+18 - Health of homeless people 
+19 - Community health 
+20 - Urban rats (!)
+
+## Keywords 
+'WK.net' 
+```
+2-Mode Network.
+Number of vertices (n): 157996
+----------------------------------------------------------
+                                       Arcs          Edges
+----------------------------------------------------------
+Total number of lines                112675              0
+----------------------------------------------------------
+Number of loops                           0              0
+Number of multiple lines                 33              0
+----------------------------------------------------------
+```
+Multiple lines - Single line 
+```
+2-Mode Network.
+Number of vertices (n): 157996
+----------------------------------------------------------
+                                       Arcs          Edges
+----------------------------------------------------------
+Total number of lines                112642              0
+----------------------------------------------------------
+Number of loops                           0              0
+Number of multiple lines                  0              0
+----------------------------------------------------------
+
+2-Mode Network: Rows=149742, Cols=8254
+```
+### Indegree 
+```
+
+      Rank    Vertex                       Value   Id
+--------------------------------------------------------
+         1    149753                   3806.0000   health
+         2    149755                   2763.0000   urban
+         3    149821                   1240.0000   risk
+         4    149803                   1118.0000   care
+         5    149767                   1109.0000   city
+         6    149810                    817.0000   use
+         7    149935                    726.0000   community
+         8    149842                    707.0000   social
+         9    149942                    687.0000   hiv
+        10    149765                    655.0000   study
+        11    149814                    641.0000   environment
+        12    149881                    626.0000   disease
+        13    150123                    596.0000   population
+        14    149816                    595.0000   state
+        15    149775                    595.0000   public
+        16    150204                    590.0000   woman
+        17    149805                    578.0000   prevalence
+        18    149798                    566.0000   factor
+        19    149987                    563.0000   drug
+        20    149871                    559.0000   mortality
+        21    150051                    555.0000   behavior
+        22    149972                    550.0000   child
+        23    149804                    538.0000   neighborhood
+        24    149813                    512.0000   disparity
+        25    149919                    510.0000   adult
+        26    150140                    501.0000   service
+        27    149808                    491.0000   unit
+        28    150079                    489.0000   new
+        29    149766                    486.0000   impact
+        30    149809                    454.0000   physical
+        31    150094                    424.0000   prevention
+        32    149924                    416.0000   american
+        33    150013                    414.0000   analysis
+        34    149797                    405.0000   infection
+        35    149746                    404.0000   intervention
+        36    149901                    403.0000   base
+        37    150077                    399.0000   york
+        38    149826                    392.0000   activity
+        39    149860                    378.0000   association
+        40    149933                    370.0000   user
+        41    149834                    366.0000   policy
+        42    149866                    354.0000   quality
+        43    150251                    349.0000   program
+        44    150197                    347.0000   determinant
+        45    149893                    337.0000   area
+        46    149925                    332.0000   african
+        47    149844                    331.0000   mental
+        48    149820                    318.0000   status
+        49    150323                    310.0000   access
+        50    149749                    306.0000   research
+--------------------------------------------------------
+Sum (all values):                    112642.000
+```
+
+### Keywords co-occurence network 
+KK = (WK)T x WK 
+```
+Two-mode networks - Transpose two-mode 
+Choose: Transposed, Original networks
+Multiply networks     
+'KK.net'
+```
+43. Multiplying N42 * N40 [1-Mode] (8254)
+==============================================================================
+Number of vertices (n): 8254
+----------------------------------------------------------
+                                       Arcs          Edges
+----------------------------------------------------------
+Number of lines with value=1         756212              0
+Number of lines with value#1         306658              0
+----------------------------------------------------------
+Total number of lines               1062870              0
+----------------------------------------------------------
+Number of loops                        8254              0
+Number of multiple lines                  0              0
+----------------------------------------------------------
+```
+Remove loops    
+
+### KK net Islands [2-100]
+```
+Partition - Canonical partition - With decreasing frequences 
+```
+Table contains a lot of pairs and one island of 100 (in fact, larger) nodes: 
+```
+         0      8084   97.9404      8084   97.9404 process
+         1       100    1.2115      8184   99.1519 intervention
+         2         2    0.0242      8186   99.1762 cherkasky
+         3         2    0.0242      8188   99.2004 angle
+         4         2    0.0242      8190   99.2246 prefrontal
+         5         2    0.0242      8192   99.2488 interviewing
+         6         2    0.0242      8194   99.2731 staphylococcus
+         7         2    0.0242      8196   99.2973 pylori
+         8         2    0.0242      8198   99.3215 lanka
+         9         2    0.0242      8200   99.3458 jarcho
+        10         2    0.0242      8202   99.3700 weighted
+```
+![image](https://user-images.githubusercontent.com/40298662/185016403-f287de31-f4ca-4cbb-8d62-28b2accab2e7.png)
+'KKMainIsland.net'    
