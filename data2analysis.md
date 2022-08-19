@@ -332,3 +332,41 @@ Main Paths - Global Search - Key Routes [1-10] = 151 nodes
 ![image](https://user-images.githubusercontent.com/40298662/185552716-703c4a43-103a-4b9f-8cb2-015d8e1640f6.png)
 Got titles in `J_titlesCiteKR.csv`  
 
+### Islands 
+[2-100]
+```
+  Cluster      Freq     Freq%   CumFreq  CumFreq% Representative
+ ----------------------------------------------------------------
+         0      5144   87.8115      5144   87.8115 SAYNISCH_M(2000)77:513
+         1       100    1.7071      5244   89.5186 FRIEDMAN_S(2004)81:377
+         2        33    0.5633      5277   90.0819 THOMAS_J(2008)85:90
+         3        26    0.4438      5303   90.5258 FORATI_A(2021)98:551
+         4        23    0.3926      5326   90.9184 SUMINSKI_R(2006)83:434
+         5        21    0.3585      5347   91.2769 KHAN_M(2008)85:100
+         6        15    0.2561      5362   91.5329 WEBSTER_D(2014)91:293
+         7        13    0.2219      5375   91.7549 GORBACH_P(2009)86:S63
+         8        13    0.2219      5388   91.9768 MCLEARN_K(2004)81:206
+         9        11    0.1878      5399   92.1646 MUI_Y(2017)94:75
+        10        11    0.1878      5410   92.3523 LAVEIST_T(2008)85:11
+        11        10    0.1707      5420   92.5230 FINDLEY_S(2011)88:S85
+        12         8    0.1366      5428   92.6596 ALTICE_F(2003)80:416
+        13         7    0.1195      5435   92.7791 YANG_T(2011)88:945
+        14         6    0.1024      5441   92.8815 FRICK_K(2004)81:106
+        15         6    0.1024      5447   92.9840 GARVIN_E(2013)90:412
+        16         6    0.1024      5453   93.0864 FONTANET_A(1998)12:1851
+        17         6    0.1024      5459   93.1888 CAMPBELL_D(2007)84:I109
+        18         6    0.1024      5465   93.2912 PALEPU_A(1999)76:409
+        19         6    0.1024      5471   93.3936 CELENTAN_D(2005)82:610
+        20         6    0.1024      5477   93.4961 TAN_E(2006)83:954
+```
+Main Island 1 - 'CiteMainIsland.net'. Titles 'J_CiteMainIsland.xlxs'        
+Islands 2 - 20 - 'CiteIslands2-20.net' and 'CiteIslands2-20.clu'     
+Got titles `J_CiteIslands2-20.xlxs`    
+1 -     
+2 -     
+3 - 
+...    
+20 -    
+We need to describe the islands 
+
+
