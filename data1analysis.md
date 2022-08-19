@@ -326,25 +326,25 @@ Got titles
 'CiteMainIsland.net'    
 'CiteIslands2-20.net' and 'CiteIslands2-20.clu'     
 Got titles     
-2 - Streatfield PK   
+2 - Sutton - neonatal acute physiology (don't take)
 3 - Asthma    
 4 - Domestic violence    
-5 - ?     
+5 - ? Injury (but the island is small, we don't take it)   
 6 - Drug users and HIV     
-7 - Risks for MSM     
-8 - Homiside, guns    
-9 - Problem Gambling, Poverty, Homelessness
-10 - Cancer, mammography screening
-11 - Hepatitis B, HIV, prevention 
-12 - Older adults
-13 - Injection Drug Users
-14 - Sterile Syringes Sales
-15 - Eviction, drugs 
-16 - Uterine Leiomyomata
-17 - Minority, MSM
-18 - Health of homeless people 
-19 - Community health 
-20 - Urban rats (!)
+7 - Risks for MSM      
+8 - Homiside, guns      
+9 - Problem Gambling, Poverty, Homelessness     
+10 - Cancer, mammography screening     
+11 - Hepatitis B, HIV, prevention       
+12 - Older adults    
+13 - Injection Drug Users    
+14 - Sterile Syringes Sales    
+15 - Eviction, drugs       
+16 - Uterine Leiomyomata      
+17 - Minority, MSM     
+18 - Health of homeless people     
+19 - Community health    
+20 - Urban rats (!)     
 
 ## Keywords 
 'WK.net' 
