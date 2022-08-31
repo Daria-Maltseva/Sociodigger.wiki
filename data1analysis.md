@@ -480,7 +480,8 @@ Table contains a lot of pairs and one island of 100 (in fact, larger) nodes:
 'KKMainIsland.net'   
 
 ## Keywords for time periods 
-* Before the start, I needed to make some changes in the file Year_UrbanHealth.clu as Pajek read only 153 lines with years, and then other lines had '0'. I opened the file in TextPad and found out that the problem is with empty spaces in some lines. I put '0' to these lines, and also changed all the lines with some characters (such as 'KD') to '0s'. I cheking if there are problems with the file by looking at partition (see below) and using the Loop function in the window with clusterings in Pajek (there were 0 after some lines, and I went to that lines in the file). The new file is `Year_UrbanHealth_corr.clu`. 
+
+Before the start, I needed to make some changes in the file Year_UrbanHealth.clu as Pajek read only 153 lines with years, and then other lines had '0'. I opened the file in TextPad and found out that the problem is with empty spaces in some lines. I put '0' to these lines, and also changed all the lines with some characters (such as 'WORLD') to '0s'. I'm cheking if there are problems with the file by looking at partition (see below) and using the Loop function in the window with clusterings in Pajek (there were 0 after some lines, and I went to that lines in the file). The new file is `Year_UrbanHealth_corr+.clu`. 
 Compare: 
 ```
   Cluster      Freq     Freq%   CumFreq  CumFreq% Representative
@@ -510,29 +511,28 @@ Compare:
 ```
 And
 ```
+   Frequency distribution of cluster values:
+
    Cluster      Freq     Freq%   CumFreq  CumFreq% Representative
  ----------------------------------------------------------------
-        * 0     * 4220    2.8182      4220    2.8182        49
-      1514         1    0.0007      4221    2.8188     28430
-      1603         1    0.0007      4222    2.8195    144730
-      1604         1    0.0007      4223    2.8202    144729
-      1651         1    0.0007      4224    2.8209     54531
-      1689         1    0.0007      4225    2.8215     54544
-      1712         1    0.0007      4226    2.8222    148434
-      1722         1    0.0007      4227    2.8229    112214
-      1732         1    0.0007      4228    2.8235     28565
-      1765         1    0.0007      4229    2.8242    121257
-      1776         1    0.0007      4230    2.8249     56191
-      1779         1    0.0007      4231    2.8255     36444
-      1784         1    0.0007      4232    2.8262     29035
-      1792         2    0.0013      4234    2.8275    149212
-      1795         1    0.0007      4235    2.8282    144760
+         0      4221    2.8188      4221    2.8188        49
+      1514         1    0.0007      4222    2.8195     28430
+      1603         1    0.0007      4223    2.8202    144731
+      1604         1    0.0007      4224    2.8209    144730
+      1651         1    0.0007      4225    2.8215     54531
+      1689         1    0.0007      4226    2.8222     54544
+      1712         1    0.0007      4227    2.8229    148435
+      1722         1    0.0007      4228    2.8235    112215
+      1732         1    0.0007      4229    2.8242     28565
+      1765         1    0.0007      4230    2.8249    121258
+      1776         1    0.0007      4231    2.8255     56191
+      1779         1    0.0007      4232    2.8262     36444
 ...
 ```
 To split the network into the time periods, we will use the partition of the years of the works. 
 We take file with a 2-mode network and year clustering:      
 `WK.net`    
-`Year_UrbanHealth_corr.clu`      
+`Year_UrbanHealth_corr+.clu`      
 For `WK.net`, we make nework simplification first - remove multiple lines and loops (see in the above section).      
 Then look info on network:    
 ```
@@ -549,20 +549,20 @@ Number of multiple lines                  0              0
 
 2-Mode Network: Rows=149742, Cols=8254
 ```
-And the number of lines in `Year_UrbanHealth_corr.clu` is 149742.   
-So, we need to add the additional numer of lines to the `Year.clu `file to be able to operate with two files. We need to create Constant partition of the size of the 2nd more (8254) with value = 1:      
+And the number of lines in `Year_UrbanHealth_corr+.clu` is 149742.   
+So, we need to add the additional numer of lines to the `Year_UrbanHealth_corr+.clu` file to be able to operate with two files. We need to create Constant partition of the size of the 2nd more (8254) with value = 1:      
 ```
 Partition - Create contstant partition - [8254] - [1]
 ```
 Open     
-Year.clu as the 1st partition     
+Year_UrbanHealth_corr+.clu as the 1st partition     
 Constant partition as the 2nd partition   
 ```
 Partitions - Fuse partitions
 ``` 
 Our 2nd partition is marked by '2024':
 ```
-60. Fusion of C59 and C52 (157996)
+56. Fusion of C54 and C55 (157996)
 ==============================================================================
 Dimension: 157996
 The lowest value:     0
@@ -575,7 +575,7 @@ Operations - Network + Partition - Extract - Subnetwork induced by union of sele
 The resulting partition is: 
 ```
 ==============================================================================
-61. Extracting from C60 vertices determined by C60 [1990-2000,2024] (34773)
+57. Extracting from C56 vertices determined by C56 [1990-2000,2024] (34773)
 ==============================================================================
 Dimension: 34773
 The lowest value:  1990
@@ -606,7 +606,7 @@ Network - 2-mode networks - Partition into 2 modes
 ```
 The result: 
 ```
-62. 2-Mode partition of N32 (34773)
+58. 2-Mode partition of N32 (34773)
 ==============================================================================
 Dimension: 34773
 The lowest value:  1
@@ -627,7 +627,7 @@ Partition - Binarise partition, so that the works will be in cluster [1]
 ```
 The result: 
 ```
-63. Binarized C62 [1] (34773)
+59. Binarized C58 [1] (34773)
 ==============================================================================
 Dimension: 34773
 The lowest value:  0
@@ -648,25 +648,22 @@ Network - Create partition - Degree - Input
 ```
 The result: 
 ```
-64. Input Degree Partition of N32 (34773)
+60. Input Degree Partition of N32 (34773)
 ==============================================================================
 Dimension: 34773
 The lowest value:    0
-The highest value: 375
+The highest value: 245
 
 Frequency distribution of cluster values:
 
    Cluster      Freq     Freq%   CumFreq  CumFreq% Representative
  ----------------------------------------------------------------
-         0     32269   92.7990     32269   92.7990 BARTON_H(2000):
-         1      1337    3.8449     33606   96.6439 healthcare
-         2       398    1.1446     34004   97.7885 neonatal
-         3       191    0.5493     34195   98.3378 process
-         4       124    0.3566     34319   98.6944 newborn
-         5        71    0.2042     34390   98.8986 republic
-         6        65    0.1869     34455   99.0855 maternal
-         7        35    0.1007     34490   99.1862 accessibility
-         8        30    0.0863     34520   99.2724 implementation
+         0     33170   95.3901     33170   95.3901 BARTON_H(2000):
+         1       922    2.6515     34092   98.0416 newborn
+         2       249    0.7161     34341   98.7577 process
+         3       124    0.3566     34465   99.1143 accessibility
+         4        69    0.1984     34534   99.3127 provider
+         5        53    0.1524     34587   99.4651 maternal
 ...
 ```
 Then we take all the works which are included to our reduced dataset (26519 works) and all keywords which has connections to these works (which are not included to cluster 0 in indegree partition). We choose:      
@@ -677,23 +674,26 @@ Partitions - Max of 2 partitions
 ```
 The result: 
 ```
-65. Max of C63 and C64 (34773)
+61. Max of C59 and C60 (34773)
 ==============================================================================
 Dimension: 34773
 The lowest value:    0
-The highest value: 375
+The highest value: 245
 
 Frequency distribution of cluster values:
 
    Cluster      Freq     Freq%   CumFreq  CumFreq% Representative
  ----------------------------------------------------------------
-         0      5750   16.5358      5750   16.5358 zone
-         1     27856   80.1081     33606   96.6439 BARTON_H(2000):
-         2       398    1.1446     34004   97.7885 neonatal
-         3       191    0.5493     34195   98.3378 process
-         4       124    0.3566     34319   98.6944 newborn
-         5        71    0.2042     34390   98.8986 republic
-         6        65    0.1869     34455   99.0855 maternal
+         0      6651   19.1269      6651   19.1269 neonatal
+         1     27441   78.9147     34092   98.0416 BARTON_H(2000):
+         2       249    0.7161     34341   98.7577 process
+         3       124    0.3566     34465   99.1143 accessibility
+         4        69    0.1984     34534   99.3127 provider
+         5        53    0.1524     34587   99.4651 maternal
+         6        29    0.0834     34616   99.5485 evaluation
+         7        27    0.0776     34643   99.6261 participation
+         8        22    0.0633     34665   99.6894 challenge
+         9        14    0.0403     34679   99.7297 implementation
 ...
 ```
 Take all exept for cluster 0 - these are the keywords which are not attached to the works published in 1990-2000. 
@@ -702,55 +702,54 @@ Operations - Network + Partitions - Extract - Subnetwork induced by union of sel
 ```
 The network
 ```
-==============================================================================
-Info on 2-Mode Network 33. Extracting N32 according to C65 [1-*] (29023)
+Info on 2-Mode Network 33. Extracting N32 according to C61 [1-*] (28122)
 ==============================================================================
 2-Mode Network.
-Number of vertices (n): 29023
+Number of vertices (n): 28122
 ----------------------------------------------------------
                                        Arcs          Edges
 ----------------------------------------------------------
-Total number of lines                 10727              0
+Total number of lines                  5378              0
 ----------------------------------------------------------
 Number of loops                           0              0
 Number of multiple lines                  0              0
 ----------------------------------------------------------
-2-Mode Network: Rows=26519, Cols=2504
+
+2-Mode Network: Rows=26519, Cols=1603
+
 ```
 saved as `WK_1990-2000.net`
 
 Then we can look at the indegree (top-20): 
 ```
+12. Input Degree of N33 (28122)
 ==============================================================================
-11. Input Degree of N33 (29023)
-==============================================================================
-Dimension: 29023
+Dimension: 28122
 The lowest value:                         0.0000
-The highest value:                      375.0000
+The highest value:                      245.0000
 
 Highest values: 
 
       Rank    Vertex                       Value   Id
 --------------------------------------------------------
-         1     26529                    375.0000   health
-         2     26531                    244.0000   urban
-         3     26567                    169.0000   care
-         4     26583                    124.0000   risk
-         5     26542                     98.0000   city
-         6     26681                     93.0000   hiv
-         7     26716                     86.0000   drug
-         8     26786                     82.0000   new
-         9     26706                     82.0000   child
-        10     26574                     81.0000   use
-        11     26631                     73.0000   disease
-        12     26784                     72.0000   york
-        13     26873                     68.0000   woman
-        14     26562                     67.0000   infection
-        15     26579                     66.0000   state
-        16     26549                     63.0000   public
-        17     26835                     61.0000   service
-        18     26675                     59.0000   community
-        19     26624                     59.0000   mortality
-        20     26673                     58.0000   user
---------------------------------------------------------
+         1     26530                    245.0000   health
+         2     26532                    162.0000   urban
+         3     26564                    106.0000   care
+         4     26734                     69.0000   new
+         5     26540                     65.0000   city
+         6     26732                     57.0000   york
+         7     26675                     49.0000   child
+         8     26578                     48.0000   risk
+         9     26574                     47.0000   state
+        10     26654                     46.0000   hiv
+        11     26611                     44.0000   disease
+        12     26769                     37.0000   service
+        13     26607                     35.0000   mortality
+        14     26794                     33.0000   woman
+        15     26559                     33.0000   infection
+        16     27226                     31.0000   aid
+        17     26586                     31.0000   policy
+        18     26547                     31.0000   public
+        19     26683                     30.0000   drug
+        20     26571                     30.0000   use
 ```
