@@ -556,8 +556,201 @@ Partition - Create contstant partition - [8254] - [1]
 ```
 Open     
 Year.clu as the 1st partition     
-Constant partition as the 2nd partition    
+Constant partition as the 2nd partition   
 ```
+Partitions - Fuse partitions
+``` 
+Our 2nd partition is marked by '2024':
+```
+60. Fusion of C59 and C52 (157996)
+==============================================================================
+Dimension: 157996
+The lowest value:     0
+The highest value: 2024
+```
+Extract subnetwork according to partition. I choose 1990-2000 and 2024 (as they represent the keywords). 
+```
+Operations - Network + Partition - Extract - Subnetwork induced by union of selected clusters [1990-2000,2024].    
+```
+The resulting partition is: 
+```
+==============================================================================
+61. Extracting from C60 vertices determined by C60 [1990-2000,2024] (34773)
+==============================================================================
+Dimension: 34773
+The lowest value:  1990
+The highest value: 2024
 
+Frequency distribution of cluster values:
 
- 
+   Cluster      Freq     Freq%   CumFreq  CumFreq% Representative
+ ----------------------------------------------------------------
+      1990      1262    3.6293      1262    3.6293 JETTE_M(1990)13:555
+      1991      1376    3.9571      2638    7.5863 HIRSCHAU_S(1991)21:279
+      1992      1624    4.6703      4262   12.2566 TIBBALDS_F(1992):
+      1993      1800    5.1764      6062   17.4331 HALL_P(1993)25:275
+      1994      1973    5.6739      8035   23.1070 ROEDIGER_D(1994):
+      1995      2195    6.3124     10230   29.4194 LINK_B(1995)35:80
+      1996      2537    7.2959     12767   36.7153 CERVERO_R(1996)30:361
+      1997      2806    8.0695     15573   44.7847 STONE_D(1997):
+      1998      3341    9.6080     18914   54.3928 KASLOW_N(1998)66:533
+      1999      3477    9.9991     22391   64.3919 JONAS_A(1999):3
+      2000      4128   11.8713     26519   76.2632 BARTON_H(2000):
+      2024      8254   23.7368     34773  100.0000 process
+ ----------------------------------------------------------------
+       Sum     34773  100.0000
+```
+Then we need to make a 2-mode partition:
+```
+Network - 2-mode networks - Partition into 2 modes
+```
+The result: 
+```
+62. 2-Mode partition of N32 (34773)
+==============================================================================
+Dimension: 34773
+The lowest value:  1
+The highest value: 2
+
+Frequency distribution of cluster values:
+
+   Cluster      Freq     Freq%   CumFreq  CumFreq% Representative
+ ----------------------------------------------------------------
+         1     26519   76.2632     26519   76.2632 BARTON_H(2000):
+         2      8254   23.7368     34773  100.0000 process
+ ----------------------------------------------------------------
+       Sum     34773  100.0000
+```
+Binarise this partition 
+```
+Partition - Binarise partition, so that the works will be in cluster [1]
+```
+The result: 
+```
+63. Binarized C62 [1] (34773)
+==============================================================================
+Dimension: 34773
+The lowest value:  0
+The highest value: 1
+
+Frequency distribution of cluster values:
+
+   Cluster      Freq     Freq%   CumFreq  CumFreq% Representative
+ ----------------------------------------------------------------
+         0      8254   23.7368      8254   23.7368 process
+         1     26519   76.2632     34773  100.0000 BARTON_H(2000):
+ ----------------------------------------------------------------
+       Sum     34773  100.0000
+```
+Input degree partition
+```
+Network - Create partition - Degree - Input
+```
+The result: 
+```
+64. Input Degree Partition of N32 (34773)
+==============================================================================
+Dimension: 34773
+The lowest value:    0
+The highest value: 375
+
+Frequency distribution of cluster values:
+
+   Cluster      Freq     Freq%   CumFreq  CumFreq% Representative
+ ----------------------------------------------------------------
+         0     32269   92.7990     32269   92.7990 BARTON_H(2000):
+         1      1337    3.8449     33606   96.6439 healthcare
+         2       398    1.1446     34004   97.7885 neonatal
+         3       191    0.5493     34195   98.3378 process
+         4       124    0.3566     34319   98.6944 newborn
+         5        71    0.2042     34390   98.8986 republic
+         6        65    0.1869     34455   99.0855 maternal
+         7        35    0.1007     34490   99.1862 accessibility
+         8        30    0.0863     34520   99.2724 implementation
+...
+```
+Then we take all the works which are included to our reduced dataset (26519 works) and all keywords which has connections to these works (which are not included to cluster 0 in indegree partition). We choose:      
+Binarized partition as 1st      
+Input degree partition as 2nd     
+```
+Partitions - Max of 2 partitions
+```
+The result: 
+```
+65. Max of C63 and C64 (34773)
+==============================================================================
+Dimension: 34773
+The lowest value:    0
+The highest value: 375
+
+Frequency distribution of cluster values:
+
+   Cluster      Freq     Freq%   CumFreq  CumFreq% Representative
+ ----------------------------------------------------------------
+         0      5750   16.5358      5750   16.5358 zone
+         1     27856   80.1081     33606   96.6439 BARTON_H(2000):
+         2       398    1.1446     34004   97.7885 neonatal
+         3       191    0.5493     34195   98.3378 process
+         4       124    0.3566     34319   98.6944 newborn
+         5        71    0.2042     34390   98.8986 republic
+         6        65    0.1869     34455   99.0855 maternal
+...
+```
+Take all exept for cluster 0 - these are the keywords which are not attached to the works published in 1990-2000. 
+```
+Operations - Network + Partitions - Extract - Subnetwork induced by union of selected clusters [1-*] 
+```
+The network
+```
+==============================================================================
+Info on 2-Mode Network 33. Extracting N32 according to C65 [1-*] (29023)
+==============================================================================
+2-Mode Network.
+Number of vertices (n): 29023
+----------------------------------------------------------
+                                       Arcs          Edges
+----------------------------------------------------------
+Total number of lines                 10727              0
+----------------------------------------------------------
+Number of loops                           0              0
+Number of multiple lines                  0              0
+----------------------------------------------------------
+2-Mode Network: Rows=26519, Cols=2504
+```
+saved as `WK_1990-2000.net`
+
+Then we can look at the indegree (top-20): 
+```
+==============================================================================
+11. Input Degree of N33 (29023)
+==============================================================================
+Dimension: 29023
+The lowest value:                         0.0000
+The highest value:                      375.0000
+
+Highest values: 
+
+      Rank    Vertex                       Value   Id
+--------------------------------------------------------
+         1     26529                    375.0000   health
+         2     26531                    244.0000   urban
+         3     26567                    169.0000   care
+         4     26583                    124.0000   risk
+         5     26542                     98.0000   city
+         6     26681                     93.0000   hiv
+         7     26716                     86.0000   drug
+         8     26786                     82.0000   new
+         9     26706                     82.0000   child
+        10     26574                     81.0000   use
+        11     26631                     73.0000   disease
+        12     26784                     72.0000   york
+        13     26873                     68.0000   woman
+        14     26562                     67.0000   infection
+        15     26579                     66.0000   state
+        16     26549                     63.0000   public
+        17     26835                     61.0000   service
+        18     26675                     59.0000   community
+        19     26624                     59.0000   mortality
+        20     26673                     58.0000   user
+--------------------------------------------------------
+```
