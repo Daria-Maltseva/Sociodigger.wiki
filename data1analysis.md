@@ -477,4 +477,87 @@ Table contains a lot of pairs and one island of 100 (in fact, larger) nodes:
         10         2    0.0242      8202   99.3700 weighted
 ```
 ![image](https://user-images.githubusercontent.com/40298662/185016403-f287de31-f4ca-4cbb-8d62-28b2accab2e7.png)
-'KKMainIsland.net'    
+'KKMainIsland.net'   
+
+## Keywords for time periods 
+* Before the start, I needed to make some changes in the file Year_UrbanHealth.clu as Pajek read only 153 lines with years, and then other lines had '0'. I opened the file in TextPad and found out that the problem is with empty spaces in some lines. I put '0' to these lines, and also changed all the lines with some characters (such as 'KD') to '0s'. I cheking if there are problems with the file by looking at partition (see below) and using the Loop function in the window with clusterings in Pajek (there were 0 after some lines, and I went to that lines in the file). The new file is `Year_UrbanHealth_corr.clu`. 
+Compare: 
+```
+  Cluster      Freq     Freq%   CumFreq  CumFreq% Representative
+ ----------------------------------------------------------------
+        * 0    * 149593   99.9005    149593   99.9005        49
+      2003         2    0.0013    149595   99.9018        40
+      2004         1    0.0007    149596   99.9025       151
+      2005         1    0.0007    149597   99.9032        93
+      2007         2    0.0013    149599   99.9045         5
+      2008         1    0.0007    149600   99.9052         8
+      2009         2    0.0013    149602   99.9065        96
+      2010         1    0.0007    149603   99.9072        47
+      2011         3    0.0020    149606   99.9092        33
+      2012         5    0.0033    149611   99.9125         2
+      2013         7    0.0047    149618   99.9172         3
+      2014         6    0.0040    149624   99.9212        19
+      2015         7    0.0047    149631   99.9259         6
+      2016         7    0.0047    149638   99.9305        12
+      2017         8    0.0053    149646   99.9359         7
+      2018        12    0.0080    149658   99.9439         9
+      2019        21    0.0140    149679   99.9579         1
+      2020        30    0.0200    149709   99.9780        21
+      2021        27    0.0180    149736   99.9960         4
+      2022         6    0.0040    149742  100.0000        28
+ ----------------------------------------------------------------
+       Sum    149742  100.0000
+```
+And
+```
+   Cluster      Freq     Freq%   CumFreq  CumFreq% Representative
+ ----------------------------------------------------------------
+        * 0     * 4220    2.8182      4220    2.8182        49
+      1514         1    0.0007      4221    2.8188     28430
+      1603         1    0.0007      4222    2.8195    144730
+      1604         1    0.0007      4223    2.8202    144729
+      1651         1    0.0007      4224    2.8209     54531
+      1689         1    0.0007      4225    2.8215     54544
+      1712         1    0.0007      4226    2.8222    148434
+      1722         1    0.0007      4227    2.8229    112214
+      1732         1    0.0007      4228    2.8235     28565
+      1765         1    0.0007      4229    2.8242    121257
+      1776         1    0.0007      4230    2.8249     56191
+      1779         1    0.0007      4231    2.8255     36444
+      1784         1    0.0007      4232    2.8262     29035
+      1792         2    0.0013      4234    2.8275    149212
+      1795         1    0.0007      4235    2.8282    144760
+...
+```
+To split the network into the time periods, we will use the partition of the years of the works. 
+We take file with a 2-mode network and year clustering:      
+`WK.net`    
+`Year_UrbanHealth_corr.clu`      
+For `WK.net`, we make nework simplification first - remove multiple lines and loops (see in the above section).      
+Then look info on network:    
+```
+2-Mode Network.
+Number of vertices (n): 157996
+----------------------------------------------------------
+                                       Arcs          Edges
+----------------------------------------------------------
+Total number of lines                112642              0
+----------------------------------------------------------
+Number of loops                           0              0
+Number of multiple lines                  0              0
+----------------------------------------------------------
+
+2-Mode Network: Rows=149742, Cols=8254
+```
+And the number of lines in `Year_UrbanHealth_corr.clu` is 149742.   
+So, we need to add the additional numer of lines to the `Year.clu `file to be able to operate with two files. We need to create Constant partition of the size of the 2nd more (8254) with value = 1:      
+```
+Partition - Create contstant partition - [8254] - [1]
+```
+Open     
+Year.clu as the 1st partition     
+Constant partition as the 2nd partition    
+```
+
+
+ 
