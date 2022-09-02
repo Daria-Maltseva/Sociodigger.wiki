@@ -349,7 +349,7 @@ Got titles
 ## Keywords 
 'WK.net' 
 ```
-2-Mode Network.
+2-Mode Network
 Number of vertices (n): 157996
 ----------------------------------------------------------
                                        Arcs          Edges
@@ -374,7 +374,7 @@ Number of multiple lines                  0              0
 ----------------------------------------------------------
 2-Mode Network: Rows=149742, Cols=8254
 ```
-### Indegree 
+### Keywords indegree    
 ```
       Rank    Vertex                       Value   Id
 --------------------------------------------------------
@@ -431,7 +431,6 @@ Number of multiple lines                  0              0
 --------------------------------------------------------
 Sum (all values):                    112642.000
 ```
-
 ### Keywords co-occurence network 
 KK = (WK)T x WK 
 ```
@@ -478,6 +477,45 @@ Table contains a lot of pairs and one island of 100 (in fact, larger) nodes:
 ```
 ![image](https://user-images.githubusercontent.com/40298662/185016403-f287de31-f4ca-4cbb-8d62-28b2accab2e7.png)
 'KKMainIsland.net'   
+
+### Keywords co-occurence network normalized 
+
+We use fractional approach.  
+`WK.net`   
+```
+2-Mode Network: Rows=149742, Cols=8254
+```
+
+Play macro norm2.mcr (
+Normalized network Transpose 2-mode
+Choose:
+Transposed Normalized - as 1st     
+Normalized - as 2nd Multiply         
+`KKnorm.net`   
+Removed the words "urban" and "health":
+```
+Network - Info - Vertex label -> Vertex number [searched for "urban" and "health", got numbers 11, 13]
+Network - Transform - Remove - Selected vertcies 
+```
+Islands approach:
+```
+Islands - Generate network with islands
+Islands - Line weights [2, 100] 
+Partition - Canoncial partition - With decreasing frequences
+```
+Main island 100 nodes     
+Draw
+For better visualization: 
+```
+Network - Transform - Sort lines - Line values - Ascending
+```
+In the Draw menu: 
+```
+Options - Lines - Different Widths
+Options - Lines - Grey scale   
+```
+Save as picture SVG, save file with coordinates. 
+![image](https://user-images.githubusercontent.com/40298662/188234584-b205043a-7882-481d-95ff-9bd5de620929.png)
 
 ## Keywords for time periods 
 
@@ -753,3 +791,5 @@ Highest values:
         19     26683                     30.0000   drug
         20     26571                     30.0000   use
 ```
+
+## Keywords co-occurence networks normalized 
