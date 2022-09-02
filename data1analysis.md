@@ -802,12 +802,14 @@ Everything is done in the same way as with the original `WK.net`, for networks:
 Network is simplified (remove loops and multiple lines), normalized, transposed, multiplied, loops are again removed. The words "urban" and "health" are removed, Islands approach is used, Main island is extracted (Fruchterman-Reingold layout), arcs to edges (sum), lines sorted. Net files are saved with coordinates. Pictures are saved in SVG.    
 `WK_1990-2000.net`: line values are multiplied by 5 for better vizualization  
 Pictues in Pajek:       
-1
+1      
 ![image](https://user-images.githubusercontent.com/40298662/188239476-25841cb6-3ac1-44c6-8f15-7cce6314ccd3.png)
-2
+2     
 ![image](https://user-images.githubusercontent.com/40298662/188239446-6d039dd1-a88a-4f7c-a249-85194cbd4343.png)
-3     
+3       
 ![image](https://user-images.githubusercontent.com/40298662/188239394-9abeba81-5352-4b66-bb39-943ff0e062a3.png)
+4      
+![image](https://user-images.githubusercontent.com/40298662/188240359-518d86ba-dfa1-4c22-94b6-e3785c4cd688.png)
 
 
 
